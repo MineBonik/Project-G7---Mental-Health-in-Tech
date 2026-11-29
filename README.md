@@ -1,48 +1,44 @@
-# Mental Health in Tech — Project G7
+```markdown
+# Mental Health in Tech - Project G7
 
-**Authors:** Chamini Lakshika Wickramarathna Dissanayake, Bohdan Fochuk
-**Course:** Introduction to Data Science (LTAT.02.002), University of Tartu, autumn 2026
+Authors: Chamini Lakshika Wickramarathna Dissanayake, Bohdan Fochuk
+Introduction to Data Science (LTAT.02.002), University of Tartu, autumn 2026
 
 ## Motivation and goal
-
-Mental health problems are common in the technology sector, but whether someone seeks treatment depends on more than symptoms alone — workplace culture, employer benefits and fear of career consequences all play a part. 
-
-Using seven surveys collected between 2014 and 2021 from Open Sourcing Mental Health (OSMI), we ask which workplace and demographic factors predict whether a tech worker seeks treatment, and how attitudes to disclosure have changed over time.
+Mental health problems are common in tech, but whether someone seeks treatment depends on more than symptoms:
+workplace culture and employer support play a part. Using seven OSMI surveys (2014, 2016-2021) we ask which
+workplace and demographic factors predict whether a tech worker has sought treatment, and how employer
+support has changed over time.
 
 ## Data
-
-| Wave | Size | Source |
+| Wave | Source | Licence |
 |---|---|---|
-| 2014 | 304 KB | https://www.kaggle.com/datasets/osmi/mental-health-in-tech-survey |
-| 2016 | 1.1 MB | https://www.kaggle.com/datasets/osmi/mental-health-in-tech-2016 |
-| 2017–2021 | 1.91 MB | https://data.mendeley.com/datasets/mmnzx4w8cg/1 (DOI 10.17632/mmnzx4w8cg.1) |
+| 2014 | https://www.kaggle.com/datasets/osmi/mental-health-in-tech-survey | CC BY-SA 3.0 |
+| 2016 | https://www.kaggle.com/datasets/osmi/mental-health-in-tech-2016 | CC BY-SA 4.0 |
+| 2017-2021 | https://data.mendeley.com/datasets/mmnzx4w8cg/1 (yearly raw survey files) | CC BY 4.0 |
 
-Licences: CC BY-SA 3.0 (2014), CC BY-SA 4.0 (2016), CC BY 4.0 (2017–2021).
-The 2017–2021 file is a third-party compilation, pre-filtered to tech roles with
-free-text questions removed.
-
-## Goals
-
-1. Clean the 2014 and 2016 waves, harmonise their schemas against the 2017–2021 compilation, then merge all seven surveys into a single unified dataset.
-2. Build and compare classification models predicting whether a respondent has sought treatment for a mental health condition.
-3. Analyse how attitudes shifted across 2014-2021 - willingness to discuss mental health with an employer, and perceived career consequences of disclosure.
-4. (If time allows) Compare employer-level factors against help-seeking.
+The raw files are in `data/raw/` (unchanged). Everything in `data/processed/` is created by the notebooks.
 
 ## Repository contents
-
-- `data/raw/` — the three source survey files, unmodified. See `data/raw/README.md` for more details.
-- `data/processed/` — merged and cleaned datasets produced by our notebooks (probably will not be tracked in git, as it will be possible to run Jupyter Notebbok and get all the processed data there).
-- `notebooks/` — analysis notebooks.
-- `src/` — reusable code.
+| Path | What it does |
+|---|---|
+| `notebooks/01_DataExtractor.ipynb` | extracts the survey CSVs from the ZIP files |
+| `notebooks/02a_clean_2014.ipynb` | cleans 2014 -> `clean_2014.csv` |
+| `notebooks/02b_clean_2016_dataview.ipynb` | cleans 2016 -> `clean_2016.csv` |
+| `notebooks/02c_clean_2017_2021.ipynb` | cleans 2017-2021 -> `clean_2017.csv` ... `clean_2021.csv` |
+| `notebooks/03_merge.ipynb` | builds table A (2014-2021) and table B (2016-2021) |
+| `notebooks/03b_merge_check_plots.ipynb` | plots answer shares per year |
+| `notebooks/04_models.ipynb` | baseline + 3 models predicting `treatment` |
+| `src/cleaning.py` | shared cleaning rules: gender groups, answer labels, scores, condition groups |
 
 ## How to reproduce
-
-_To be filled in as the project develops._
+1. Install Python 3 with pandas, scikit-learn, matplotlib and Jupyter
+   (we used Python 3.14, pandas 3.0, scikit-learn 1.9, matplotlib 3.11).
+2. Clone the repository and open the `notebooks/` folder.
+3. Run the notebooks in this order with "Restart & Run All":
+   `01` -> `02a` -> `02b` -> `02c` -> `03_merge` -> `03b` -> `04_models`.
 
 ## Licensing
-
-Code in this repository is released under the MIT Licence (see `LICENSE`).
-
-The survey data is **not** ours. It is published by Open Sourcing Mental Health (OSMI) under CC BY-SA 3.0 (2014 wave) and CC BY-SA 4.0 (2016 wave), and the 2017–2021 compilation by Faran Rasheed Memon under CC BY 4.0 (DOI 10.17632/mmnzx4w8cg.1).
-
-Any merged or derived dataset in `data/processed/` is distributed under **CC BY-SA 4.0**, as required by the ShareAlike terms of the source data.
+Code: MIT Licence (see `LICENSE`). The survey data is not ours (see the licences above); derived datasets in
+`data/processed/` are CC BY-SA 4.0.
+```
