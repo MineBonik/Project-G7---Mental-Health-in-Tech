@@ -4,7 +4,7 @@ Authors: Chamini Lakshika Wickramarathna Dissanayake, Bohdan Fochuk
 Introduction to Data Science (LTAT.02.002), University of Tartu, autumn 2026
 
 ## Motivation and goal
-Mental health problems are common in tech, and whether someone seeks treatment is a factor of workplace culture and employer support as well. 
+Mental health problems are common in tech, and whether someone seeks treatment is a factor of workplace culture as well as employer's support. 
 Using seven OSMI surveys (2014, 2016-2021) we ask which factors predict whether a tech worker has sought treatment, as well as analyzing how employer support has changed over time.
 
 ## Data
