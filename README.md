@@ -26,6 +26,7 @@ The raw files are in `data/raw/` (unchanged files, downloaded directly from the 
 | `notebooks/03_merge.ipynb` | builds table A (2014-2021) and table B (2016-2021) |
 | `notebooks/03b_merge_check_plots.ipynb` | plots answer shares per year |
 | `notebooks/04_models.ipynb` | baseline + 3 models predicting `treatment` |
+| `figures/` | poster figures, made by `04_models` |
 | `src/cleaning.py` | shared cleaning rules: gender groups, answer labels, scores, condition groups |
 | `notebooks/archive/` | earlier 2017–2021 cleaning notebooks, replaced by 02c |
 
