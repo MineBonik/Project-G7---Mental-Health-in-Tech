@@ -1,4 +1,3 @@
-```markdown
 # Mental Health in Tech - Project G7
 
 Authors: Chamini Lakshika Wickramarathna Dissanayake, Bohdan Fochuk
@@ -41,4 +40,3 @@ The raw files are in `data/raw/` (unchanged). Everything in `data/processed/` is
 ## Licensing
 Code: MIT Licence (see `LICENSE`). The survey data is not ours (see the licences above); derived datasets in
 `data/processed/` are CC BY-SA 4.0.
-```
