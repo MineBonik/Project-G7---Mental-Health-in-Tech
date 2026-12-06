@@ -17,9 +17,9 @@ import pandas as pd
 AGE_MIN, AGE_MAX = 14, 100
 
 # ---------------------------------------------------------------- Gender
-# Lower-cased and stripped before lookup. For a new wave, first print the values that
-# are not in any set and decide where each one goes; group_gender raises an error
-# for a value that is not listed.
+# Lower-cased and stripped before lookup. 
+# For a new wave, first print the values that are not in any set and decide where each one goes; 
+# group_gender raises an error for a value that is not listed.
 MALE = {
     # 2014
     "male", "m", "make", "cis male", "man", "maile", "mal", "male (cis)",
@@ -28,7 +28,7 @@ MALE = {
     # 2016
     "male.", "m|", "dude", "cisdude", "sex is male",
     "i'm a man why didn't you make this a drop down question. you should of asked sex? and i would of answered yes please. seriously how much text can this take?",
-    # 2017-2021 (follows the yearly notebooks)
+    # 2017-2021 
     "cis-male", "cisgender male", "masculine", "cis hetero male", "male, cis", "ostensibly male",
     "male, born with xy chromosoms", "malel", "swm", 'let\'s keep it simple and say "male"',
     "identify as male", "cishet male", "masculino", "male/he/him", "homem cis", "cis-het male",
@@ -69,7 +69,7 @@ OTHER = {
     "non-binary/agender", "gender non-conforming woman", "questioning",
     # 2017-2021: trans
     "trans man", "trans female", "transgender", "transfeminine", "agender trans woman",
-    # 2017-2021: unclear, check these
+    # 2017-2021: unclear
     "male/androgynous", "female-ish", "mostly male", "male (or female, or both)",
     "woman-identified", "she/her/they/them",
 }
@@ -136,7 +136,9 @@ def add_scores(df, ordinal, same_score=None):
     """Add a <column>_score column for every column in `ordinal` ({column: order list}).
 
     same_score: {answer: other answer} - give an answer the score of another one,
-    e.g. {"Difficult": "Very difficult"}. An answer that is neither on the scale nor in
+    e.g. {"Difficult": "Very difficult"}.
+    
+    An answer that is neither on the scale nor in
     OFF_SCALE raises an error.
     """
     same_score = same_score or {}
@@ -241,7 +243,7 @@ def has_condition(cell_text, group_answers):
 def add_condition_flags(df, condition_cols):
     """One 0/1 column per (source column, condition group), named prefix + group.
 
-    condition_cols: {source column with "A|B" text: prefix}. Safe to run twice.
+    condition_cols: {source column with "A|B" text: prefix}
     """
     new_columns = {}
     for source, prefix in condition_cols.items():
