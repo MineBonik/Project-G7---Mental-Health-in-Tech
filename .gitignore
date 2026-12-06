@@ -22,5 +22,5 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Keep raw data, ignore anything generated
+# Keep only raw data in GitHub repo
 data/processed/
